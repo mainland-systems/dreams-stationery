@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dreams Stationery — Storefront &amp; Trade System | Mainland Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="mode-retail">
+  <div class="top-rule" aria-hidden="true">
+    <div class="top-rule__fill" id="scrollRule"></div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#catalog" class="brand-mark" data-route="catalog">
+        <span class="brand-emblem">
+          <img
+            src="dreams-logo.jpg"
+            alt="Dreams Stationery Logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+          />
+          <svg viewBox="0 0 36 36" fill="none" style="display:none;" aria-hidden="true">
+            <circle cx="18" cy="18" r="18" fill="#0F8A8C" />
+            <path d="M10 12H17C20.5 12 23 14.5 23 18C23 21.5 20.5 24 17 24H10V12Z" stroke="#FBF9F4" stroke-width="2.2" />
+            <line x1="10" y1="18" x2="19" y2="18" stroke="#FBF9F4" stroke-width="2.2" />
+            <polygon points="24,14 29,18 24,22" fill="#FBF9F4" />
+          </svg>
+        </span>
+        <span>
+          <strong class="brand-mark__title">DREAMS</strong>
+          <small class="brand-mark__meta">STATIONERY THAT DREAMS WITH YOU · KASARAGOD</small>
+        </span>
+      </a>
+
+      <nav class="header-nav" aria-label="Primary Views">
+        <button type="button" class="nav-tab is-active" data-route="catalog" id="navCatalog">
+          Catalog
+        </button>
+        <button type="button" class="nav-tab" data-route="slip" id="navSlip">
+          <span>Order Slip</span>
+          <span class="nav-badge" id="headerCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         PAGE 1: STOREFRONT & MULTI-SKU TRADE CATALOG
+         ========================================================= -->
+    <section id="view-catalog" class="view-section is-active">
+      <div class="hero-band">
+        <div class="container hero-inner">
+          <div class="hero-top">
+            <div class="hero-copy">
+              <div class="eyebrow-row">
+                <span class="mono tag-teal">DREAMCRAFTED IN KERALA</span>
+                <span class="mono muted">THAYALANGADI · KASARAGOD</span>
+              </div>
+              <h1 class="hero-title">
+                Thoughtful stationery &amp; <em>structured trade flow</em> for every buyer.
+              </h1>
+              <p class="hero-sub">
+                Engineered so teams never have to send a static brochure across thousands of SKUs.
+                Filter across Dreams Originals and trade lines, switch between Retail and B2B terms,
+                select or unselect items in one tap, and dispatch a clean slip.
+              </p>
+            </div>
+
+            <div class="mode-panel">
+              <span class="mono muted">BUYER COMMERCIAL MODE</span>
+              <div class="mode-switcher" role="group" aria-label="Buyer Mode">
+                <div class="mode-switcher__thumb" aria-hidden="true"></div>
+                <button type="button" class="mode-btn is-active" data-mode="retail" id="btnRetail">
+                  <strong>Retail / Pack</strong>
+                  <span>Single packs &amp; samples</span>
+                </button>
+                <button type="button" class="mode-btn" data-mode="b2b" id="btnB2B">
+                  <strong>B2B / Wholesale</strong>
+                  <span>Boxes, cartons &amp; MOQ</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Curated Views -->
+          <div class="preset-bar">
+            <span class="mono muted">CURATED VIEWS:</span>
+            <button type="button" class="preset-chip is-active" data-preset="all">Full Index</button>
+            <button type="button" class="preset-chip" data-preset="originals">Dreams Originals</button>
+            <button type="button" class="preset-chip" data-preset="school">School Allocation</button>
+            <button type="button" class="preset-chip" data-preset="office">Office &amp; A4 Copy</button>
+          </div>
+
+          <!-- Search & Category Filter Controls -->
+          <div class="filter-toolbar">
+            <div class="cat-tabs" id="categoryTabs" role="tablist" aria-label="Categories">
+              <button type="button" class="cat-tab is-active" data-cat="all">All Categories</button>
+              <button type="button" class="cat-tab" data-cat="pencils">Pencils</button>
+              <button type="button" class="cat-tab" data-cat="paper">A4 &amp; Paper</button>
+              <button type="button" class="cat-tab" data-cat="notebooks">Notebooks</button>
+              <button type="button" class="cat-tab" data-cat="pens">Pens</button>
+              <button type="button" class="cat-tab" data-cat="office">School &amp; Office</button>
+            </div>
+
+            <div class="search-wrap">
+              <label for="searchInput" class="sr-only">Search catalog by product, grade, or SKU</label>
+              <input
+                type="search"
+                id="searchInput"
+                class="search-input"
+                placeholder="Search SKU, 2B pencil, 75 GSM A4..."
+                autocomplete="off"
+              />
+            </div>
+          </div>
+
+          <div class="catalog-meta-bar">
+            <span class="mono muted" id="resultCountLabel">Showing 8 SKUs</span>
+            <span class="mono tag-outline" id="activeTermLabel">ACTIVE TERMS: RETAIL PACK PRICING</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product Grid -->
+      <div class="container catalog-stage">
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+
+      <!-- Seamless Editorial Brand Band -->
+      <div class="container editorial-story">
+        <div class="story-inner">
+          <div class="story-seal">
+            <img
+              src="dreams-logo.jpg"
+              alt="Dreams Stationery Mark"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg viewBox="0 0 36 36" fill="none" style="display:none;" aria-hidden="true">
+              <circle cx="18" cy="18" r="18" fill="#0F8A8C" />
+              <path d="M10 12H17C20.5 12 23 14.5 23 18C23 21.5 20.5 24 17 24H10V12Z" stroke="#FBF9F4" stroke-width="2.2" />
+              <line x1="10" y1="18" x2="19" y2="18" stroke="#FBF9F4" stroke-width="2.2" />
+              <polygon points="24,14 29,18 24,22" fill="#FBF9F4" />
+            </svg>
+          </div>
+          <div>
+            <span class="mono tag-teal">EVERY DREAM STARTS SOMEWHERE</span>
+            <h3>Stationery crafted for thinking, learning, creating, and building.</h3>
+            <p>
+              From our Classic 2B 10-pack and local Kerala student handwriting editions to high-rotation
+              school and office trade supplies, every SKU is structured for fast retail and B2B ordering.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Seamless System Architecture Strip -->
+      <div class="container ops-band">
+        <div class="ops-band__head">
+          <span class="mono tag-teal">SYSTEM ARCHITECTURE</span>
+          <span class="mono muted">PUBLIC SLIP DISPATCH → PRIVATE RECORDS</span>
+        </div>
+        <div class="ops-grid">
+          <article class="ops-item">
+            <span class="mono muted">01 // MULTI-SKU NAVIGATION</span>
+            <h3>Curated Views Over Static Brochures</h3>
+            <p>
+              Share filtered views by buyer segment—school allocations, retail stockists, or office
+              paper supply—instead of sending static multi-page PDFs.
+            </p>
+          </article>
+          <article class="ops-item">
+            <span class="mono muted">02 // SPLIT COMMERCIAL RULES</span>
+            <h3>Retail Packs &amp; B2B Trade Allocations</h3>
+            <p>
+              Toggle seamlessly between single-pack retail pricing and wholesale box/carton terms with
+              MOQs and business/school buyer details.
+            </p>
+          </article>
+          <article class="ops-item">
+            <span class="mono muted">03 // PRIVATE DATA BOUNDARY</span>
+            <h3>Zero Public Order or Customer Exposure</h3>
+            <p>
+              No customer names, numbers, or order logs are stored in public frontend code—keeping
+              operational records strictly private.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 2: PRODUCT SPECIFICATION & ALLOCATION PAGE
+         ========================================================= -->
+    <section id="view-product" class="view-section" hidden>
+      <div class="container detail-page">
+        <div class="detail-nav-row">
+          <button type="button" class="btn-secondary" id="backToCatalogBtn">← Back to Catalog</button>
+          <span class="mono muted" id="detailBreadcrumb">CATALOG / SKU</span>
+        </div>
+
+        <div id="productDetailContainer" class="detail-layout"></div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAGE 3: ORDER & WHOLESALE QUOTE SLIP PAGE
+         ========================================================= -->
+    <section id="view-slip" class="view-section" hidden>
+      <div class="container slip-page">
+        <div class="detail-nav-row">
+          <button type="button" class="btn-secondary" id="slipBackBtn">← Continue Selecting Items</button>
+          <span class="mono tag-teal" id="slipPageModeTag">RETAIL ORDER SLIP</span>
+        </div>
+
+        <div class="slip-layout">
+          <div class="slip-items-panel">
+            <div class="panel-head">
+              <div>
+                <h1 class="panel-title">Itemized Order &amp; Quote Slip</h1>
+                <p class="muted">Adjust quantities, unselect items, or switch buyer terms before dispatch.</p>
+              </div>
+              <button type="button" class="btn-ghost" id="clearAllSlipBtn">Clear Slip</button>
+            </div>
+
+            <div id="slipItemsList" class="slip-list"></div>
+          </div>
+
+          <div class="slip-checkout-panel">
+            <h2 class="panel-subtitle">Buyer &amp; Delivery Details</h2>
+
+            <form id="slipDispatchForm" class="checkout-form">
+              <div class="field-row">
+                <div class="field">
+                  <label for="buyerName">Full Name *</label>
+                  <input type="text" id="buyerName" placeholder="e.g., Asif Ali" required />
+                </div>
+                <div class="field">
+                  <label for="buyerPhone">Phone / WhatsApp *</label>
+                  <input type="tel" id="buyerPhone" placeholder="e.g., +91 98470 00000" required />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="buyerAddress">Full Delivery Address (House/Shop No., Street, Landmark) *</label>
+                <input
+                  type="text"
+                  id="buyerAddress"
+                  placeholder="e.g., Door No. 12, Thalangara Main Rd, near Masjid"
+                  required
+                />
+              </div>
+
+              <div class="field-row">
+                <div class="field">
+                  <label for="buyerTown">Town / Area *</label>
+                  <input type="text" id="buyerTown" placeholder="e.g., Kasaragod" required />
+                </div>
+                <div class="field">
+                  <label for="buyerPinCode">Pin Code (6 Digits) *</label>
+                  <input
+                    type="text"
+                    id="buyerPinCode"
+                    inputmode="numeric"
+                    pattern="[0-9]{6}"
+                    maxlength="6"
+                    placeholder="e.g., 671121"
+                    required
+                  />
+                </div>
+              </div>
+
+              <div id="b2bFormFields" class="b2b-box" hidden>
+                <div class="mono tag-teal" style="margin-bottom:0.35rem;">B2B / TRADE BUYER FIELDS</div>
+                <div class="field">
+                  <label for="businessName">Shop / School / Office Name *</label>
+                  <input type="text" id="businessName" placeholder="e.g., Malabar Book Stall" />
+                </div>
+                <div class="field">
+                  <label for="gstNumber">GST / Ref (Optional)</label>
+                  <input type="text" id="gstNumber" placeholder="Optional" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="deliveryNote">Delivery or Quote Note (Optional)</label>
+                <input type="text" id="deliveryNote" placeholder="e.g., Morning dispatch or sample pack" />
+              </div>
+
+              <div class="total-summary">
+                <div>
+                  <span class="muted">Estimated Slip Value</span>
+                  <small class="mono muted" id="totalLineCount">0 items</small>
+                </div>
+                <strong class="total-amount mono" id="slipGrandTotal">₹0</strong>
+              </div>
+
+              <button type="submit" class="btn-primary btn-full" id="dispatchSubmitBtn">Dispatch Slip on WhatsApp</button>
+              <button type="button" class="btn-secondary btn-full" id="copyTicketBtn">Copy Formatted Ticket</button>
+            </form>
+
+            <div class="ticket-preview" id="ticketPreviewBox" hidden>
+              <div class="ticket-preview__head">
+                <span class="mono">STRUCTURED TICKET</span>
+                <span class="mono tag-teal" id="ticketStatus">READY</span>
+              </div>
+              <pre id="ticketPreviewText"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Persistent Summary Bar -->
+  <div class="bottom-bar" id="bottomBar">
+    <div class="container bottom-bar__inner">
+      <div class="bottom-bar__left">
+        <span class="mono tag-teal" id="barModeTag">RETAIL</span>
+        <strong id="barSummaryText">0 items in slip</strong>
+      </div>
+      <div class="bottom-bar__right">
+        <span class="mono bar-total" id="barTotal">₹0</span>
+        <button type="button" class="btn-primary" data-route="slip" id="barReviewBtn">Review Slip →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Institutional Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand-col">
+          <div class="footer-brand-row">
+            <span class="footer-mini-mark">
+              <img
+                src="dreams-logo.jpg"
+                alt="Dreams Stationery"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <svg viewBox="0 0 36 36" fill="none" style="display:none;" aria-hidden="true">
+                <circle cx="18" cy="18" r="18" fill="#0F8A8C" />
+                <path d="M10 12H17C20.5 12 23 14.5 23 18C23 21.5 20.5 24 17 24H10V12Z" stroke="#FBF9F4" stroke-width="2.2" />
+                <line x1="10" y1="18" x2="19" y2="18" stroke="#FBF9F4" stroke-width="2.2" />
+                <polygon points="24,14 29,18 24,22" fill="#FBF9F4" />
+              </svg>
+            </span>
+            <div>
+              <strong>DREAMS STATIONERY</strong>
+              <div class="mono muted">DREAMCRAFTED IN KERALA</div>
+            </div>
+          </div>
+          <p class="footer-about">
+            Stationery brand and trade supply line based in Thayalangadi, Kasaragod, Kerala—serving
+            individual buyers, schools, and retail stockists.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono footer-col__title">CATALOG VIEWS</span>
+          <a href="#catalog" class="footer-link" data-route="catalog">Full Product Index</a>
+          <a href="#slip" class="footer-link" data-route="slip">Order &amp; Wholesale Slip</a>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono footer-col__title">CHANNELS &amp; SOCIALS</span>
+          <a
+            href="https://www.instagram.com/dreams.stationery/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-link"
+          >
+            Instagram · @dreams.stationery ↗
+          </a>
+          <button type="button" class="footer-link footer-btn-link" data-route="slip">
+            WhatsApp Trade &amp; Order Desk
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span class="mono muted">© 2026 Dreams Stationery. All rights reserved.</span>
+        <span class="mono footer-credit">Built by <strong>Mainland Systems</strong></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
